@@ -1,6 +1,6 @@
 # コントリビューションガイドライン（CONTRIBUTING.md）
 
-`servicenow-well-architected-framework-2026` リポジトリへのフィードバックや改善提案に関心をお持ちいただきありがとうございます。
+`servicenow-well-architected-framework` リポジトリへのフィードバックや改善提案に関心をお持ちいただきありがとうございます。
 ServiceNowのバージョンアップ（ファミリーリリース）や現場の実践知を継続的に反映し、日本のServiceNowエンジニア・アーキテクトにとって実用的なリファレンスを維持するため、Pull RequestおよびIssueを受け付けています。
 
 ---

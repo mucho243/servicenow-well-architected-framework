@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ServiceNow Well-Architected Framework 2026 - Linter & Link Checker
+ServiceNow Well-Architected Framework - Linter & Link Checker
 """
 import glob, os, re, sys, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor

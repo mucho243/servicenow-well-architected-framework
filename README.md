@@ -1,6 +1,6 @@
 # ServiceNow Well-Architected Framework 25選
 
-ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」（Qiitaアドベントカレンダー2026）のリポジトリです。
+ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」のリポジトリです。
 
 ---
 

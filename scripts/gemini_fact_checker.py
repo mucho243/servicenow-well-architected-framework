@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ServiceNow Well-Architected Framework 2026 - Gemini Autonomous Fact Checker & Reviewer
+ServiceNow Well-Architected Framework - Gemini Autonomous Fact Checker & Reviewer
 Uses Gemini Free Tier (gemini-1.5-flash) to review articles against latest ServiceNow standards.
 """
 import glob, json, os, subprocess, sys, urllib.request

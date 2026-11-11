@@ -1,0 +1,49 @@
+name: Gemini Autonomous Fact Checker & Reviewer
+
+on:
+  schedule:
+    # 毎月1日 10:00 JST (01:00 UTC) に自律実行（新リリース仕様や技術負債の定期点検）
+    - cron: "0 1 1 * *"
+  workflow_dispatch:
+    inputs:
+      target_day:
+        description: "レビュー対象（all = 全件、auto = 直近公開分、または Day01 等の個別指定）"
+        required: true
+        default: "all"
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  gemini-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Gemini Fact Checker
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TARGET_DAY: ${{ inputs.target_day || 'all' }}
+        run: |
+          python3 scripts/gemini_fact_checker.py
+
+      - name: Create Review Issue with suggestions
+        if: hashFiles('gemini_review_report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPORT=$(cat gemini_review_report.md)
+          gh issue create \
+            --title "🤖 [Gemini自律レビュー] ServiceNow最新アーキテクチャ基準に基づく改善提案" \
+            --body "Gemini 1.5 Flash（無償枠）によるファクトチェックおよび最新仕様の照合が完了しました。
+
+$REPORT" \
+            --label "enhancement" || echo "Issue already created or rate limited"

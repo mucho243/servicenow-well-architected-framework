@@ -1,0 +1,139 @@
+name: Publish Daily Article
+
+on:
+  schedule:
+    # 毎日 07:00 JST (前日 22:00 UTC) に実行（12月1日〜12月25日対応）
+    - cron: "0 22 30 11 *"
+    - cron: "0 22 1-24 12 *"
+  workflow_dispatch:
+    inputs:
+      target_day:
+        description: "公開する記事を選択（auto = 今日(JST)までの公開日到来分を自動公開、または特定のDayを指定）"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - Day01
+          - Day02
+          - Day03
+          - Day04
+          - Day05
+          - Day06
+          - Day07
+          - Day08
+          - Day09
+          - Day10
+          - Day11
+          - Day12
+          - Day13
+          - Day14
+          - Day15
+          - Day16
+          - Day17
+          - Day18
+          - Day19
+          - Day20
+          - Day21
+          - Day22
+          - Day23
+          - Day24
+          - Day25
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Publish scheduled or selected article(s)
+        env:
+          TARGET_DAY: ${{ inputs.target_day || 'auto' }}
+          ARTICLE_DAY01: ${{ secrets.ARTICLE_DAY01 }}
+          ARTICLE_DAY02: ${{ secrets.ARTICLE_DAY02 }}
+          ARTICLE_DAY03: ${{ secrets.ARTICLE_DAY03 }}
+          ARTICLE_DAY04: ${{ secrets.ARTICLE_DAY04 }}
+          ARTICLE_DAY05: ${{ secrets.ARTICLE_DAY05 }}
+          ARTICLE_DAY06: ${{ secrets.ARTICLE_DAY06 }}
+          ARTICLE_DAY07: ${{ secrets.ARTICLE_DAY07 }}
+          ARTICLE_DAY08: ${{ secrets.ARTICLE_DAY08 }}
+          ARTICLE_DAY09: ${{ secrets.ARTICLE_DAY09 }}
+          ARTICLE_DAY10: ${{ secrets.ARTICLE_DAY10 }}
+          ARTICLE_DAY11: ${{ secrets.ARTICLE_DAY11 }}
+          ARTICLE_DAY12: ${{ secrets.ARTICLE_DAY12 }}
+          ARTICLE_DAY13: ${{ secrets.ARTICLE_DAY13 }}
+          ARTICLE_DAY14: ${{ secrets.ARTICLE_DAY14 }}
+          ARTICLE_DAY15: ${{ secrets.ARTICLE_DAY15 }}
+          ARTICLE_DAY16: ${{ secrets.ARTICLE_DAY16 }}
+          ARTICLE_DAY17: ${{ secrets.ARTICLE_DAY17 }}
+          ARTICLE_DAY18: ${{ secrets.ARTICLE_DAY18 }}
+          ARTICLE_DAY19: ${{ secrets.ARTICLE_DAY19 }}
+          ARTICLE_DAY20: ${{ secrets.ARTICLE_DAY20 }}
+          ARTICLE_DAY21: ${{ secrets.ARTICLE_DAY21 }}
+          ARTICLE_DAY22: ${{ secrets.ARTICLE_DAY22 }}
+          ARTICLE_DAY23: ${{ secrets.ARTICLE_DAY23 }}
+          ARTICLE_DAY24: ${{ secrets.ARTICLE_DAY24 }}
+          ARTICLE_DAY25: ${{ secrets.ARTICLE_DAY25 }}
+        run: |
+          python3 - << 'EOF'
+          import datetime, os, re, subprocess
+
+          target = os.environ.get("TARGET_DAY", "auto")
+          jst = datetime.timezone(datetime.timedelta(hours=9))
+          now_jst = datetime.datetime.now(jst)
+
+          days_to_publish = []
+          if target == "auto":
+              # 2026年12月1日以降は当日までのDay（1〜25）を対象にする
+              if (now_jst.year == 2026 and now_jst.month == 12) or (now_jst.year > 2026):
+                  max_day = 25 if now_jst.year > 2026 else min(now_jst.day, 25)
+                  days_to_publish = [f"Day{i:02d}" for i in range(1, max_day + 1)]
+              else:
+                  print(f"Current JST date is {now_jst.strftime('%Y-%m-%d')}. Before 2026-12-01; nothing to auto-publish.")
+          else:
+              days_to_publish = [target]
+
+          os.makedirs("articles", exist_ok=True)
+          with open("README.md", "r", encoding="utf-8") as fp:
+              readme = fp.read()
+
+          published_any = []
+          for day in days_to_publish:
+              secret_val = os.environ.get(f"ARTICLE_{day.upper()}", "")
+              if not secret_val:
+                  print(f"Warning: Secret ARTICLE_{day.upper()} is empty or not set.")
+                  continue
+              out_path = f"articles/{day}.md"
+              if not os.path.exists(out_path):
+                  with open(out_path, "w", encoding="utf-8") as fp:
+                      fp.write(secret_val)
+                  published_any.append(day)
+              # Update README table link for this day
+              day_num = int(day.replace("Day", ""))
+              day_label = f"Day {day_num:02d}"
+              h1 = secret_val.splitlines()[0].lstrip("# ").strip()
+              old_str = f"{h1} *(公開予定)*"
+              new_str = f"[{h1}](articles/{day}.md)"
+              if old_str in readme:
+                  readme = readme.replace(old_str, new_str)
+                  if day not in published_any:
+                      published_any.append(day)
+
+          with open("README.md", "w", encoding="utf-8") as fp:
+              fp.write(readme)
+
+          if published_any:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "README.md", "articles/"], check=True)
+              days_str = ", ".join(published_any)
+              subprocess.run(["git", "commit", "-m", f"docs: publish {days_str}"], check=True)
+              subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+              print(f"Successfully published: {days_str}")
+          else:
+              print("No new articles to publish.")
+          EOF

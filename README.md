@@ -1,8 +1,6 @@
-# ServiceNow Well-Architected Framework 25選（Qiitaアドベントカレンダー2026）
+# ServiceNow Well-Architected Framework 25選
 
-ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」（Qiitaアドベントカレンダー2026連載）の公式ドキュメントおよび検証コード管理リポジトリです。
-
-RaptorDB（ハイブリッド処理エンジン）、CSDM 5.0（7大ドメイン構造）、Security Data Filters、ServiceNow SDK（Fluent）、および自律型AIエージェント統制（AI Control Tower）を含む6大アーキテクチャ領域をカバーしています。
+ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」（Qiitaアドベントカレンダー2026）のリポジトリです。
 
 ---
 
@@ -19,12 +17,9 @@ RaptorDB（ハイブリッド処理エンジン）、CSDM 5.0（7大ドメイン
 
 ---
 
-## 全25記事インデックス（Day 01 〜 Day 25）
+## 記事一覧（Day 01 〜 Day 25）
 
-> 💡 **日次公開について**: 各記事のMarkdown原稿（`articles/DayXX.md`）は、Qiitaアドベントカレンダーの公開日（12月1日〜12月25日）に合わせて毎日1記事ずつ本リポジトリへ自動公開されます。
-> また、各記事タイトルの頭文字（『【Day XX】』の直後の1文字）をDay 01からDay 25まで繋げると、「**これからのきばんをつくるあーきてくとたちへささぐる**」になります。
-
-| Day | 公開日 | 記事タイトル（公開後にリンクが有効化されます） |
+| Day | 公開日 | 記事タイトル |
 | :--- | :---: | :--- |
 | **Day 01** | 12/01 | 【Day 01】これが真のマルチインスタンス：RaptorDB時代におけるWell-Architected宣言 *(公開予定)* |
 | **Day 02** | 12/02 | 【Day 02】レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携 *(公開予定)* |
@@ -54,20 +49,10 @@ RaptorDB（ハイブリッド処理エンジン）、CSDM 5.0（7大ドメイン
 
 ---
 
-## フィードバック・コントリビューション（Pull Request / Issue）
+## フィードバック・改善提案
 
-ServiceNowのファミリーリリース更新に伴うAPI仕様の変化や、現場での新たな知見・エッジケースのフィードバックを歓迎します。
+誤字脱字の修正、新ファミリーリリースに伴う仕様更新、および実務知見の追加提案を歓迎します。
 
-- **Pull Request**: 公開済み記事の誤字脱字の修正、リンク切れの更新、サンプルコードの改善、実務上の注意点の追記などは、各記事ファイル（`articles/DayXX.md`）を直接編集してPull Requestを作成してください。
-- **Issue**: 内容に関する改善提案や技術的な指摘は、[Issueテンプレート](../../issues/new/choose)から起票してください。
-
-詳細なガイドラインや執筆ルールについては [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
-
----
-
-## レビュー・コントリビューター（Special Thanks）
-
-本フレームワークは、ServiceNow Japan CommunityのCTA（Certified Technical Architect）およびシニアエンジニア有志による査読・フィードバックのご協力を得て編纂されています。
-
-- <!-- レビュー協力いただいた方の GitHub / コミュニティ名 をここに順次追加 -->
-- *レビュー協力へのご参加は [CONTRIBUTING.md](CONTRIBUTING.md) または事前査読案内をご覧ください。*
+- **Pull Request**: `articles/DayXX.md` を編集してPull Requestを作成してください。
+- **Issue**: 改善提案や技術的な指摘は [Issueテンプレート](../../issues/new/choose) から起票してください。
+- **ガイドライン**: 詳細は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。

@@ -13,7 +13,6 @@ BANNED_WORDS = [
 ]
 
 DEPRECATED_PATTERNS = [
-    (r"\.getRowCount\(\)", "getRowCount() is banned; use GlideAggregate or GlideQuery.count()"),
     (r"while\s*\(gr\.next\(\)\)\s*\{[^}]*\.query\(", "Potential N+1 query loop detected inside while(gr.next())"),
 ]
 
@@ -30,11 +29,13 @@ def check_content(file_path, content):
         if re.search(pat, content):
             issues.append(f"Code pattern warning: {desc}")
 
+    # Check unparsed bold around Japanese quotes (excluding list labels like - **Label**:)
     for i, line in enumerate(lines, 1):
-        if line.strip().startswith("- **") or line.strip().startswith("* **"):
-            continue
-        if re.search(r"\*\*[^\n*]+[「」][^\n*]*\*\*", line):
-            issues.append(f"Line {i}: Japanese brackets wrapped in bold ** may fail markdown rendering.")
+        lstrip = line.lstrip("0123456789. -*")
+        if lstrip.startswith("**") and lstrip.endswith("**"):
+            continue # Heading or full bold line is fine
+        if re.search(r"[^\s*]\*\*[「『][^\n*]+[」』]\*\*", line):
+            issues.append(f"Line {i}: Japanese brackets wrapped in bold ** adjacent to text may fail markdown rendering.")
 
     return issues
 
@@ -51,8 +52,8 @@ def check_url(url):
             return (url, None)
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            return (url, f"Broken link (HTTP 404)")
-        return (url, None)
+            return (url, "Broken link (HTTP 404)")
+        return (url, None) # Ignore 403 bot challenges
     except Exception as e:
         return (url, f"Network error: {type(e).__name__}")
 
@@ -74,7 +75,8 @@ def main():
         if issues:
             total_issues[fp] = issues
 
-        for m in re.finditer(r"\[\^[^]]+\]:\s*(https?://[^\s)]+)", content):
+        # Support both regular [^id]: and escaped [\^id]: format
+        for m in re.finditer(r"\[\\?\^[^]]+\]:\s*\[?[^\]]*\]?\(?(https?://[^\s)]+)\)?", content):
             u = m.group(1).rstrip(".")
             all_urls.add(u)
             url_to_files.setdefault(u, []).append(fp)

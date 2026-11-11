@@ -5,10 +5,6 @@ on:
     # 毎週月曜日 09:00 JST (日曜日 00:00 UTC) に定期巡回
     - cron: "0 0 * * 1"
   workflow_dispatch:
-  push:
-    paths:
-      - "articles/**"
-      - "scripts/lint_and_check_links.py"
 
 permissions:
   contents: write

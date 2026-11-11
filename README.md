@@ -62,3 +62,12 @@ ServiceNowのファミリーリリース更新に伴うAPI仕様の変化や、�
 - **Issue**: 内容に関する改善提案や技術的な指摘は、[Issueテンプレート](../../issues/new/choose)から起票してください。
 
 詳細なガイドラインや執筆ルールについては [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
+---
+
+## レビュー・コントリビューター（Special Thanks）
+
+本フレームワークは、ServiceNow Japan CommunityのCTA（Certified Technical Architect）およびシニアエンジニア有志による査読・フィードバックのご協力を得て編纂されています。
+
+- <!-- レビュー協力いただいた方の GitHub / コミュニティ名 をここに順次追加 -->
+- *レビュー協力へのご参加は [CONTRIBUTING.md](CONTRIBUTING.md) または事前査読案内をご覧ください。*

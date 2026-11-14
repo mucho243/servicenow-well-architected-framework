@@ -51,6 +51,35 @@ jobs:
           python3 - << 'EOF'
           import json, os, re, sys, urllib.error, urllib.request
 
+          COMMON_TAGS = ["ServiceNow", "Well-ArchitectedFramework", "AdventCalendar2026"]
+          DAY_TAGS = {
+              "Day01": ["RaptorDB", "データベース"],
+              "Day02": ["CSDM", "CMDB"],
+              "Day03": ["ACL", "Security"],
+              "Day04": ["DomainSeparation", "マルチテナント"],
+              "Day05": ["暗号化", "Security"],
+              "Day06": ["OAuth", "ゼロトラスト"],
+              "Day07": ["パフォーマンス", "可用性"],
+              "Day08": ["パフォーマンス", "TableRotation"],
+              "Day09": ["CMDB", "データガバナンス"],
+              "Day10": ["JavaScript", "FlowDesigner"],
+              "Day11": ["GlideQuery", "パフォーマンス"],
+              "Day12": ["UIBuilder", "Workspace"],
+              "Day13": ["非同期処理", "イベント駆動"],
+              "Day14": ["ライセンス", "ITIL"],
+              "Day15": ["可観測性", "SlowQuery"],
+              "Day16": ["ScopedApp", "モジュール設計"],
+              "Day17": ["アップグレード", "ExtensionPoint"],
+              "Day18": ["InstanceScan", "CI/CD"],
+              "Day19": ["ATF", "テスト自動化"],
+              "Day20": ["DevOps", "Git"],
+              "Day21": ["Integration", "Kafka"],
+              "Day22": ["MIDServer", "ネットワーク"],
+              "Day23": ["生成AI", "NowAssist"],
+              "Day24": ["AIエージェント", "AIガバナンス"],
+              "Day25": ["ガバナンス", "CTA"],
+          }
+
           token = os.environ.get("QIITA_TOKEN", "").strip()
           if not token:
               print("QIITA_TOKEN is not configured in Secrets.")
@@ -107,16 +136,18 @@ jobs:
                   body_lines.pop(0)
               new_body = "\n".join(body_lines) + "\n"
 
+              tags = [{"name": t} for t in (COMMON_TAGS + DAY_TAGS[day_str])]
+
               if dry_run:
-                  print(f"[DRY RUN] {day_str} ({item['id']}): '{old_title}' -> '{new_title}' (body starts with: {new_body.splitlines()[0][:40]})")
+                  print(f"[DRY RUN] {day_str} ({item['id']}): tags={[t['name'] for t in tags]}")
                   continue
 
               patch_url = f"https://qiita.com/api/v2/items/{item['id']}"
-              payload = json.dumps({"title": new_title, "body": new_body}).encode("utf-8")
+              payload = json.dumps({"title": new_title, "body": new_body, "tags": tags}).encode("utf-8")
               req = urllib.request.Request(patch_url, data=payload, headers=headers, method="PATCH")
               try:
                   with urllib.request.urlopen(req) as res:
-                      print(f"Updated {day_str} ({item['id']}): HTTP {res.status} -> {new_title}")
+                      print(f"Updated {day_str} ({item['id']}): HTTP {res.status} -> tags={[t['name'] for t in tags]}")
                       updated.append(day_str)
               except urllib.error.HTTPError as e:
                   err_body = e.read().decode("utf-8", errors="replace")

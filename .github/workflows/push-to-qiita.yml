@@ -1,0 +1,129 @@
+name: Push Articles to Qiita
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_day:
+        description: "更新する記事（all = 全件、または Day01 等の個別指定）"
+        required: true
+        default: "all"
+      dry_run:
+        description: "true の場合は更新せず差分確認のみ"
+        required: true
+        default: "false"
+        type: boolean
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update Qiita articles from repository secrets
+        env:
+          QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
+          TARGET_DAY: ${{ inputs.target_day || 'all' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          ARTICLE_DAY01: ${{ secrets.ARTICLE_DAY01 }}
+          ARTICLE_DAY02: ${{ secrets.ARTICLE_DAY02 }}
+          ARTICLE_DAY03: ${{ secrets.ARTICLE_DAY03 }}
+          ARTICLE_DAY04: ${{ secrets.ARTICLE_DAY04 }}
+          ARTICLE_DAY05: ${{ secrets.ARTICLE_DAY05 }}
+          ARTICLE_DAY06: ${{ secrets.ARTICLE_DAY06 }}
+          ARTICLE_DAY07: ${{ secrets.ARTICLE_DAY07 }}
+          ARTICLE_DAY08: ${{ secrets.ARTICLE_DAY08 }}
+          ARTICLE_DAY09: ${{ secrets.ARTICLE_DAY09 }}
+          ARTICLE_DAY10: ${{ secrets.ARTICLE_DAY10 }}
+          ARTICLE_DAY11: ${{ secrets.ARTICLE_DAY11 }}
+          ARTICLE_DAY12: ${{ secrets.ARTICLE_DAY12 }}
+          ARTICLE_DAY13: ${{ secrets.ARTICLE_DAY13 }}
+          ARTICLE_DAY14: ${{ secrets.ARTICLE_DAY14 }}
+          ARTICLE_DAY15: ${{ secrets.ARTICLE_DAY15 }}
+          ARTICLE_DAY16: ${{ secrets.ARTICLE_DAY16 }}
+          ARTICLE_DAY17: ${{ secrets.ARTICLE_DAY17 }}
+          ARTICLE_DAY18: ${{ secrets.ARTICLE_DAY18 }}
+          ARTICLE_DAY19: ${{ secrets.ARTICLE_DAY19 }}
+          ARTICLE_DAY20: ${{ secrets.ARTICLE_DAY20 }}
+          ARTICLE_DAY21: ${{ secrets.ARTICLE_DAY21 }}
+          ARTICLE_DAY22: ${{ secrets.ARTICLE_DAY22 }}
+          ARTICLE_DAY23: ${{ secrets.ARTICLE_DAY23 }}
+          ARTICLE_DAY24: ${{ secrets.ARTICLE_DAY24 }}
+          ARTICLE_DAY25: ${{ secrets.ARTICLE_DAY25 }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, sys, urllib.error, urllib.request
+
+          token = os.environ.get("QIITA_TOKEN", "").strip()
+          if not token:
+              print("QIITA_TOKEN is not configured in Secrets.")
+              sys.exit(1)
+
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Content-Type": "application/json",
+              "User-Agent": "ServiceNow-Well-Architected-Push/1.0"
+          }
+
+          items = []
+          page = 1
+          while page <= 5:
+              url = f"https://qiita.com/api/v2/authenticated_user/items?page={page}&per_page=50"
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req) as res:
+                  data = json.load(res)
+                  if not data:
+                      break
+                  items.extend(data)
+                  page += 1
+
+          print(f"Retrieved {len(items)} items from Qiita.")
+          target = os.environ.get("TARGET_DAY", "all").strip().lower()
+          dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+          pattern = re.compile(r"Day\s*0?([1-9]|1[0-9]|2[0-5])\b", re.IGNORECASE)
+
+          updated = []
+          failed = []
+          for item in items:
+              old_title = item.get("title", "")
+              m = pattern.search(old_title)
+              if not m:
+                  continue
+              day_num = int(m.group(1))
+              day_str = f"Day{day_num:02d}"
+              if target != "all" and target != day_str.lower():
+                  continue
+
+              secret_val = os.environ.get(f"ARTICLE_{day_str.upper()}", "")
+              if not secret_val:
+                  print(f"Skipping {day_str}: secret is empty.")
+                  continue
+
+              lines = secret_val.splitlines()
+              if not re.match(r"^#\s+", lines[0]):
+                  print(f"Skipping {day_str}: first line is not H1: {lines[0]}")
+                  continue
+
+              new_title = lines[0].lstrip("# ").strip()
+              body_lines = lines[1:]
+              while body_lines and body_lines[0].strip() == "":
+                  body_lines.pop(0)
+              new_body = "\n".join(body_lines) + "\n"
+
+              if dry_run:
+                  print(f"[DRY RUN] {day_str} ({item['id']}): '{old_title}' -> '{new_title}' (body starts with: {new_body.splitlines()[0][:40]})")
+                  continue
+
+              patch_url = f"https://qiita.com/api/v2/items/{item['id']}"
+              payload = json.dumps({"title": new_title, "body": new_body}).encode("utf-8")
+              req = urllib.request.Request(patch_url, data=payload, headers=headers, method="PATCH")
+              try:
+                  with urllib.request.urlopen(req) as res:
+                      print(f"Updated {day_str} ({item['id']}): HTTP {res.status} -> {new_title}")
+                      updated.append(day_str)
+              except urllib.error.HTTPError as e:
+                  err_body = e.read().decode("utf-8", errors="replace")
+                  print(f"Failed {day_str} ({item['id']}): HTTP {e.code} - {err_body}")
+                  failed.append((day_str, e.code))
+
+          print(f"Done. Updated: {len(updated)}, Failed: {len(failed)}")
+          if failed:
+              sys.exit(1)
+          EOF

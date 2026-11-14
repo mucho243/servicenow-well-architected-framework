@@ -54,5 +54,5 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 誤字脱字の修正、新ファミリーリリースに伴う仕様更新、および実務知見の追加提案を歓迎します。
 
 - **Pull Request**: `articles/DayXX.md` を編集してPull Requestを作成してください。
-- **Issue**: 改善提案や技術的な指摘は [Issueテンプレート](../../issues/new/choose) から起票してください。
+- **Issue**: 改善提案や技術的な指摘は [Issueテンプレート](issues/new/choose) から起票してください。
 - **ガイドライン**: 詳細は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。

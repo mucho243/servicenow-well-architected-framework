@@ -70,7 +70,7 @@ jobs:
               "Day15": ["可観測性", "SlowQuery"],
               "Day16": ["ScopedApp", "モジュール設計"],
               "Day17": ["アップグレード", "ExtensionPoint"],
-              "Day18": ["InstanceScan", "CI/CD"],
+              "Day18": ["InstanceScan", "CICD"],
               "Day19": ["ATF", "テスト自動化"],
               "Day20": ["DevOps", "Git"],
               "Day21": ["Integration", "Kafka"],

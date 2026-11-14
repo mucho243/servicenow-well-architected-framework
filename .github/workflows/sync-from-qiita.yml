@@ -86,7 +86,7 @@ jobs:
 
               print(f"Found match: {day_str} -> {title}")
 
-              if not body.startswith("#"):
+              if not re.match(r"^#\s+", body):
                   body = f"# {title}\n\n" + body
 
               art_path = f"articles/{day_str}.md"

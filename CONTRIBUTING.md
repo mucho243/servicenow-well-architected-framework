@@ -54,4 +54,7 @@ ServiceNowのバージョンアップ（ファミリーリリース）や現場�
    - メニュー名の単複や表記揺れに注意します（`Transaction Quota Rules`、`Table Rotations`、`System Policy > Events > Registry`、`Access Analyzer > Analyze Access`、`Scripts - Background` / `sys.scripts.do`、`Now Assist Admin > Settings` 内の `Settings` タブ）。
 4. **永続的な参考文献リンク**
    - `/bundle/...` 等の古いリリース固有 URL は使用せず、`https://www.servicenow.com/docs/r/...` 形式の永続パスや不変の Support KB 番号（`KBxxxxxxx`）を記載してください。
+5. **画面キャプチャ・検証画像の取り扱い**
+   - PRやIssueにPDI実機の画面キャプチャを添付・提案する場合は、インスタンス番号（`devXXXXX`）や不要な個人情報・企業固有情報のマスキング（ブラウザ検証ツールでの置換やモザイク処理）を必ず行ってください。
+
 

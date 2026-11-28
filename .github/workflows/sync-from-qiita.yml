@@ -1,0 +1,127 @@
+name: Sync Articles from Qiita
+
+on:
+  schedule:
+    # 毎日 06:00 JST (前日 21:00 UTC) に自動実行（毎朝7:00の自動公開前にQiita側の最新修正を取り込む）
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      target_day:
+        description: "同期する記事（all = 全件、または Day01 等の個別指定）"
+        required: true
+        default: "all"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch articles from Qiita API and update repository
+        env:
+          QIITA_TOKEN: ${{ secrets.QIITA_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_GH_TOKEN || github.token }}
+          TARGET_DAY: ${{ inputs.target_day || 'all' }}
+        run: |
+          python3 - << 'EOF'
+          import json, os, re, subprocess, sys, urllib.request
+
+          token = os.environ.get("QIITA_TOKEN", "").strip()
+          if not token:
+              print("QIITA_TOKEN is not configured in Secrets.")
+              sys.exit(1)
+
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "User-Agent": "ServiceNow-Well-Architected-Sync/1.0"
+          }
+
+          items = []
+          page = 1
+          while page <= 5:
+              url = f"https://qiita.com/api/v2/authenticated_user/items?page={page}&per_page=50"
+              req = urllib.request.Request(url, headers=headers)
+              try:
+                  with urllib.request.urlopen(req) as res:
+                      data = json.load(res)
+                      if not data:
+                          break
+                      items.extend(data)
+                      page += 1
+              except Exception as e:
+                  print(f"Error fetching page {page} from Qiita: {e}")
+                  break
+
+          print(f"Retrieved {len(items)} items from Qiita.")
+          if not items:
+              print("No items found. Ensure Qiita token has read_qiita scope and articles exist.")
+              sys.exit(0)
+
+          target = os.environ.get("TARGET_DAY", "all").strip().lower()
+          pattern = re.compile(r"Day\s*0?([1-9]|1[0-9]|2[0-5])\b", re.IGNORECASE)
+
+          repo_name = os.environ.get("GITHUB_REPOSITORY")
+          published_files_updated = []
+          secrets_updated = []
+
+          for item in items:
+              title = item.get("title", "")
+              body = item.get("body", "")
+              if not body:
+                  continue
+
+              m = pattern.search(title)
+              if not m:
+                  continue
+
+              day_num = int(m.group(1))
+              day_str = f"Day{day_num:02d}"
+
+              if target != "all" and target != day_str.lower():
+                  continue
+
+              print(f"Found match: {day_str} -> {title}")
+
+              # Strip leading H1 if accidentally added on Qiita side
+              lines = body.splitlines()
+              if lines and lines[0].startswith("# "):
+                  body = "\n".join(lines[1:]).lstrip("\n")
+
+              art_path = f"articles/{day_str}.md"
+              if os.path.exists(art_path):
+                  with open(art_path, "r", encoding="utf-8") as fp:
+                      existing = fp.read()
+                  if existing.strip() != body.strip():
+                      with open(art_path, "w", encoding="utf-8") as fp:
+                          fp.write(body)
+                      published_files_updated.append(day_str)
+                      print(f"Updated file: {art_path}")
+                  else:
+                      print(f"No changes in file: {art_path}")
+              else:
+                  secret_name = f"ARTICLE_{day_str.upper()}"
+                  res = subprocess.run(
+                      ["gh", "secret", "set", secret_name, "--body", body, "-R", repo_name],
+                      capture_output=True, text=True
+                  )
+                  if res.returncode == 0:
+                      secrets_updated.append(day_str)
+                      print(f"Updated Secret {secret_name}")
+                  else:
+                      print(f"Notice updating Secret {secret_name}: {res.stderr.strip()}")
+
+          if published_files_updated:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "articles/"], check=True)
+              msg = f"docs: sync from Qiita for {', '.join(published_files_updated)}"
+              subprocess.run(["git", "commit", "-m", msg], check=True)
+              subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
+              print(f"Committed updates to main: {published_files_updated}")
+
+          print(f"Sync complete. Files updated: {published_files_updated}, Secrets updated: {secrets_updated}")
+          EOF

@@ -1,0 +1,58 @@
+name: 💡 記事内容の改善提案・最新仕様への追従
+description: 技術仕様のアップデート、実務上のハマりどころの追加、サンプルコードの改善提案
+title: "[Day XX] 改善提案の要約を入力してください"
+labels: ["enhancement", "documentation"]
+body:
+  - type: dropdown
+    id: target_day
+    attributes:
+      label: 対象の記事（Day）
+      description: 該当する記事を選択してください（複数または全体の場合は「全般」を選択）
+      options:
+        - 全般（複数記事）
+        - Day 01 (マルチインスタンス・RaptorDB)
+        - Day 02 (CSDM 5.0)
+        - Day 03 (ACL評価順序・Before Query)
+        - Day 04 (Security Data Filters vs Domain Separation)
+        - Day 05 (KMF・CLEE暗号化)
+        - Day 06 (ゼロトラスト認証・OAuth 2.0 PKCE・mTLS)
+        - Day 07 (セマフォ制御・Transaction Quotas)
+        - Day 08 (Table Rotation・sys_audit最適化)
+        - Day 09 (IRE設計・CMDBデータ整合性)
+        - Day 10 (ビジネスロジック配置原則)
+        - Day 11 (GlideQuery・クエリ最適化)
+        - Day 12 (Workspace・Shadow DOM・UI性能)
+        - Day 13 (sys_event・Processing Framework)
+        - Day 14 (ライセンス最適化・トランザクション原価)
+        - Day 15 (観測可能性・Slow Query・ECC Queue)
+        - Day 16 (Scoped App境界・RCAカプセル化)
+        - Day 17 (Extension Point・Skipped Changes最小化)
+        - Day 18 (Instance Scan・CIゲートウェイ)
+        - Day 19 (ATF設計・リグレッションテスト自動化)
+        - Day 20 (ServiceNow SDK・Git統合・DevOps)
+        - Day 21 (Remote Tables・Zero Copy・Kafka統合)
+        - Day 22 (MID Server・AMB・クラスタ設計)
+        - Day 23 (Now Assist・Trust Guardrail)
+        - Day 24 (自律型AIエージェント・Kill Switch・HITL)
+        - Day 25 (全24項目診断・ARB・ADR)
+    validations:
+      required: true
+  - type: textarea
+    id: current_content
+    attributes:
+      label: 現在の記述・課題
+      description: 該当箇所や、改善・追記が必要と考える背景を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_change
+    attributes:
+      label: 提案する修正・追記内容
+      description: 具体的な修正案や、追加したい現場知見・仕様変更の内容を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 参照した一次情報（公式Docs / KB / リリースノート等）
+      description: 裏付けとなるServiceNow公式ドキュメントのURLや検証バージョン（例：Xanadu / Yokohama）があれば記載してください。

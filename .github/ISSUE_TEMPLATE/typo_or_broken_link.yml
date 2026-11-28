@@ -1,0 +1,19 @@
+name: 📝 誤字脱字・リンク切れの報告
+description: 記事内のタイポ、表記ミス、公式ドキュメントのリンク切れの報告
+title: "[Day XX] 誤字・リンク切れの修正: "
+labels: ["documentation", "good first issue"]
+body:
+  - type: input
+    id: target_day
+    attributes:
+      label: 対象の記事（例：Day 03）
+      placeholder: "Day 03"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 該当箇所と修正内容
+      description: 誤っている箇所と、正しい表記・リンク先を記載してください。
+    validations:
+      required: true

@@ -1,0 +1,44 @@
+name: Quality & Broken Link Checker
+
+on:
+  schedule:
+    # 毎週月曜日 09:00 JST (日曜日 00:00 UTC) に定期巡回
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Quality and Link Checker
+        id: check_step
+        continue-on-error: true
+        run: |
+          python3 scripts/lint_and_check_links.py
+
+      - name: Create or Update Issue if problems found
+        if: steps.check_step.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f linter_report.md ]; then
+            REPORT=$(cat linter_report.md)
+            gh issue create \
+              --title "🔍 [定期巡回] 記事内の品質チェックまたはリンク切れが検出されました" \
+              --body "毎週月曜の自律定期巡回により、以下の修正推奨事項が検出されました。ご確認の上、修正PRの作成または記事の更新をご検討ください。
+
+$REPORT" \
+              --label "documentation" || echo "Issue already created or rate limited"
+          fi

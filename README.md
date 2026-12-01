@@ -21,7 +21,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 
 | Day | 公開日 | 記事タイトル |
 | :--- | :---: | :--- |
-| **Day 01** | 12/01 | 【Day 01】これが真のマルチインスタンス：RaptorDB時代におけるWell-Architected宣言 *(公開予定)* |
+| **Day 01** | 12/01 | [【Day 01】これが真のマルチインスタンス：RaptorDB時代におけるWell-Architected宣言](articles/Day01.md) |
 | **Day 02** | 12/02 | 【Day 02】レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携 *(公開予定)* |
 | **Day 03** | 12/03 | 【Day 03】過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界 *(公開予定)* |
 | **Day 04** | 12/04 | 【Day 04】ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation *(公開予定)* |

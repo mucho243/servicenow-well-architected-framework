@@ -2,9 +2,9 @@ name: Publish Daily Article
 
 on:
   schedule:
-    # 毎日 07:00 JST (前日 22:00 UTC) に実行（12月1日〜12月25日対応）
-    - cron: "0 22 30 11 *"
-    - cron: "0 22 1-24 12 *"
+    # 毎日 07:07 JST (前日 22:07 UTC) に実行（12月1日〜12月25日対応・毎時00分の混雑回避）
+    - cron: "07 22 30 11 *"
+    - cron: "07 22 1-24 12 *"
   workflow_dispatch:
     inputs:
       target_day:

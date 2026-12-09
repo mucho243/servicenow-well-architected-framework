@@ -29,7 +29,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 06** | 12/06 | [【Day 06】協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](articles/Day06.md) |
 | **Day 07** | 12/07 | [【Day 07】爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](articles/Day07.md) |
 | **Day 08** | 12/08 | [【Day 08】ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](articles/Day08.md) |
-| **Day 09** | 12/09 | 【Day 09】おかしな重複CIを根絶する：IRE設計と属性優先度原則 *(公開予定)* |
+| **Day 09** | 12/09 | [【Day 09】おかしな重複CIを根絶する：IRE設計と属性優先度原則](articles/Day09.md) |
 | **Day 10** | 12/10 | 【Day 10】つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線 *(公開予定)* |
 | **Day 11** | 12/11 | 【Day 11】クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護 *(公開予定)* |
 | **Day 12** | 12/12 | 【Day 12】ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス *(公開予定)* |

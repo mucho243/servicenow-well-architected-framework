@@ -31,7 +31,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 08** | 12/08 | [【Day 08】ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](articles/Day08.md) |
 | **Day 09** | 12/09 | [【Day 09】おかしな重複CIを根絶する：IRE設計と属性優先度原則](articles/Day09.md) |
 | **Day 10** | 12/10 | [【Day 10】つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線](articles/Day10.md) |
-| **Day 11** | 12/11 | 【Day 11】クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護 *(公開予定)* |
+| **Day 11** | 12/11 | [【Day 11】クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護](articles/Day11.md) |
 | **Day 12** | 12/12 | 【Day 12】ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス *(公開予定)* |
 | **Day 13** | 12/13 | 【Day 13】あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計 *(公開予定)* |
 | **Day 14** | 12/14 | 【Day 14】一定期間で回収するFulfiller棚卸し：ライセンス最適化とトランザクション原価 *(公開予定)* |

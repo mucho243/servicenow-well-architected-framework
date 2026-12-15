@@ -35,8 +35,8 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 12** | 12/12 | [【Day 12】ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス](articles/Day12.md) |
 | **Day 13** | 12/13 | [【Day 13】あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](articles/Day13.md) |
 | **Day 14** | 12/14 | [【Day 14】一定期間で回収するFulfiller棚卸し：ライセンス最適化とトランザクション原価](articles/Day14.md) |
-| **Day 15** | 12/15 | 【Day 15】機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue *(公開予定)* |
-| **Day 16** | 12/16 | 【Day 16】テスト容易性とアップグレード耐性を両立：Scoped App境界とRCAカプセル化 *(公開予定)* |
+| **Day 15** | 12/15 | [【Day 15】機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](articles/Day15.md) |
+| **Day 16** | 12/16 | [【Day 16】テスト容易性とアップグレード耐性を両立：Scoped App境界とRCAカプセル化](articles/Day16.md) |
 | **Day 17** | 12/17 | 【Day 17】クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計 *(公開予定)* |
 | **Day 18** | 12/18 | 【Day 18】トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する *(公開予定)* |
 | **Day 19** | 12/19 | 【Day 19】タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化 *(公開予定)* |

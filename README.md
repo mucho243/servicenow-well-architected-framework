@@ -40,7 +40,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 17** | 12/17 | [【Day 17】クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](articles/Day17.md) |
 | **Day 18** | 12/18 | [【Day 18】トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](articles/Day18.md) |
 | **Day 19** | 12/19 | [【Day 19】タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](articles/Day19.md) |
-| **Day 20** | 12/20 | 【Day 20】チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略 *(公開予定)* |
+| **Day 20** | 12/20 | [【Day 20】チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](articles/Day20.md) |
 | **Day 21** | 12/21 | 【Day 21】変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合 *(公開予定)* |
 | **Day 22** | 12/22 | 【Day 22】サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング *(公開予定)* |
 | **Day 23** | 12/23 | 【Day 23】サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計 *(公開予定)* |

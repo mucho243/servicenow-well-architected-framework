@@ -109,7 +109,7 @@ jobs:
               else:
                   new_body = raw_content
 
-              new_title = title.replace("sys_event", "sysevent").replace("KMF・CLEE暗号化", "KMF・FEE暗号化")
+              new_title = title.replace("sys_event", "sysevent").replace("KMF・CLEE暗号化", "KMF・FEE暗号化").replace("Scoped App境界", "Scoped Application境界")
               current_body = item.get("body", "")
               if current_body.strip() == new_body.strip() and title == new_title:
                   unchanged.append(day_str)

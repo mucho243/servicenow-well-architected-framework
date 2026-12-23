@@ -95,7 +95,7 @@ DevOpsパイプラインとインスタンス同期における推奨設計と�
 | :--- | :--- | :--- |
 | **アプリケーション境界** | 新規開発はScoped Applicationとして作成し、Gitリポジトリと連携してソースコード管理を行います[^source-control-docs]。 | すべての新規要件をGlobalスコープで実装し、手動のUpdate Set（`sys_update_set`）で管理します。 |
 | **ブランチ戦略** | `main`（本番相当）、`develop`（統合検証用）、`feature/*`（機能開発用）にブランチを分離し、Pull Request経由でマージします。 | 複数の開発者が単一の共有ブランチへ直接コミットし、コードレビューなしでApp Repoへパブリッシュします。 |
-| **上位環境への配信** | 検証済みのScoped AppをApp Repoへパブリッシュし、CI/CDパイプライン経由でTest・Prod環境へインストールします[^source-control-docs]。 | 本番環境でGitリポジトリへ直接接続し、ブランチの切り替え（Switch Branch）によって本番反映を行います。 |
+| **上位環境への配信** | 検証済みのScoped ApplicationをApp Repoへパブリッシュし、CI/CDパイプライン経由でTest・Prod環境へインストールします[^source-control-docs]。 | 本番環境でGitリポジトリへ直接接続し、ブランチの切り替え（Switch Branch）によって本番反映を行います。 |
 | **仕掛かりコードの保護** | クローン実行前にすべての変更をリモートGitリポジトリへCommit & Pushし、クローン後に再インポートします[^clone-engine-docs]。 | `clone_data_preserver` に `sys_update_xml` や開発中のスクリプトテーブルを指定してクローンを実行します。 |
 
 ## 5. 実務上の注意点・現場のハマりどころ
@@ -104,7 +104,7 @@ ServiceNow SDKやGit統合、およびSystem Cloneを実務で運用する際、
 
 ### 5.1 ChoiceフィールドのUI設定とメタデータ管理
 
-テーブルの選択肢（Choice）フィールドを構成する際、フォームデザイナーやリスト編集での設定方法によって、生成されるメタデータの格納先（`sys_choice` または `sys_documentation`）が異なります。Git管理下のScoped Appでは、Choiceセットが対象スコープのパッケージに正しく含まれているかをStudioやFluent定義上で確認する必要があります。Globalテーブルの既存フィールドにScoped Appから選択肢を追加する場合、スコープ境界の制約によりデプロイ後に選択肢が画面表示されない事象が起きやすいため、事前に検証環境での描画確認が不可欠です。
+テーブルの選択肢（Choice）フィールドを構成する際、フォームデザイナーやリスト編集での設定方法によって、生成されるメタデータの格納先（`sys_choice` または `sys_documentation`）が異なります。Git管理下のScoped Applicationでは、Choiceセットが対象スコープのパッケージに正しく含まれているかをStudioやFluent定義上で確認する必要があります。Globalテーブルの既存フィールドにScoped Applicationから選択肢を追加する場合、スコープ境界の制約によりデプロイ後に選択肢が画面表示されない事象が起きやすいため、事前に検証環境での描画確認が不可欠です。
 
 ### 5.2 参照テーブルにおけるDisplay属性の明示的指定
 
@@ -132,10 +132,10 @@ System Cloneの実行時、開発環境で作業中のUpdate Set（`sys_update_s
 
 1. **Source Control接続画面の確認（Studio / `sys_repo_config.list`）**
    - モジュール: `System Applications > Studio`（または旧Studio `/$studio.do`）および `sys_repo_config.list`
-   - 確認内容: 任意のScoped Appを開き、`Source Control > Link to Source Control` からGitリポジトリURL、Credential Alias、およびブランチ設定ダイアログを確認し、リンク後に `sys_repo_config`（Repository Configurations）へ登録されることを確認します。
+   - 確認内容: 任意のScoped Applicationを開き、`Source Control > Link to Source Control` からGitリポジトリURL、Credential Alias、およびブランチ設定ダイアログを確認し、リンク後に `sys_repo_config`（Repository Configurations）へ登録されることを確認します。
 
    ![Studio の Link to Source Control ダイアログ（Git URL / Credential / Branch）](https://lh3.googleusercontent.com/d/1RJLBbLL8p-cEJSXjJ1d80uNcnJazkOxK?v=2)
-   *▲ 図6-1：PDI実機（Studio）における `Link to Source Control` ダイアログ。GitリポジトリURL、Credential、および初期ブランチ名を指定してScoped Appをソース管理へ接続します。*
+   *▲ 図6-1：PDI実機（Studio）における `Link to Source Control` ダイアログ。GitリポジトリURL、Credential、および初期ブランチ名を指定してScoped Applicationをソース管理へ接続します。*
 
    ![Repository Configurations（sys_repo_config）への登録状態](https://lh3.googleusercontent.com/d/1_5SN8Sye5u7FKfxrcGx_5L__V2Q58Aj0?v=2)
    *▲ 図6-2：Git連携完了後に生成される `Repository Configurations`（`sys_repo_config.list`）レコード。対象アプリケーションとリモートリポジトリURLの紐付けが管理されます。*

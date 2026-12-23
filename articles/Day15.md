@@ -151,7 +151,7 @@ Day 15で解説した観測可能性アーキテクチャの原則は以下の3�
 - **ECC Queueの滞留監視とペイロードサイズ制限**: `state = ready` の滞留アラートと512KB自動添付退避の仕様を踏まえ、MID Server連携の閉塞とメモリ枯渇を防止します。
 
 :::note info
-次回（Day 16 / 12月16日 朝7:00公開予定）は、変更影響の局所化とアップグレード耐性を両立する「Scoped App境界とRCAカプセル化」を解説します。
+次回（Day 16 / 12月16日 朝7:00公開予定）は、変更影響の局所化とアップグレード耐性を両立する「Scoped Application境界とRCAカプセル化」を解説します。
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::

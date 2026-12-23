@@ -70,7 +70,7 @@ Instance Scanでは、標準提供されるルールに加えて、組織固有�
 
 ```text
 [開発環境 (Dev)]
-  開発者が Scoped App または Update Set の変更を完了
+  開発者が Scoped Application または Update Set の変更を完了
        │
        ▼
 【1. CI/CDパイプラインから Instance Scan API を非同期起動】

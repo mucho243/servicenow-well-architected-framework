@@ -10,7 +10,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | :--- | :--- | :--- |
 | **1. 基盤・データオントロジー層** | Platform & Data Ontology | マルチインスタンス基盤、RaptorDB、CSDM 5.0、Table Rotation、IRE |
 | **2. セキュリティ・信頼境界層** | Security & Trust Boundary | ACL評価順序、Security Data Filters vs Domain Separation、KMF/FEE、OAuth 2.0 PKCE/mTLS |
-| **3. アプリ設計・コードガバナンス層** | App Design & Code Governance | ビジネスロジック配置、GlideQuery、Configurable Workspace、Scoped App/RCA |
+| **3. アプリ設計・コードガバナンス層** | App Design & Code Governance | ビジネスロジック配置、GlideQuery、Configurable Workspace、Scoped Application/RCA |
 | **4. スケーラビリティ・非同期処理層** | Scalability & Async Processing | セマフォ・Transaction Quotas、sysevent/Processing Framework、ライセンス管理、観測可能性 |
 | **5. アップグレード耐性・DevOps層** | Upgradeability & DevOps | Extension Point、Instance Scan/HealthScan、ATF、ServiceNow SDK・Git統合 |
 | **6. 統合・Agentic AI統制層** | Integration & Agentic AI | Remote Tables/Zero Copy、MID Server、Now Assist Trust Guardrail、AI Control Tower、ARB/ADR |
@@ -36,7 +36,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 13** | 12/13 | [【Day 13】あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](articles/Day13.md) |
 | **Day 14** | 12/14 | [【Day 14】一定期間で回収するFulfiller棚卸し：ライセンス最適化とトランザクション原価](articles/Day14.md) |
 | **Day 15** | 12/15 | [【Day 15】機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](articles/Day15.md) |
-| **Day 16** | 12/16 | [【Day 16】テスト容易性とアップグレード耐性を両立：Scoped App境界とRCAカプセル化](articles/Day16.md) |
+| **Day 16** | 12/16 | [【Day 16】テスト容易性とアップグレード耐性を両立：Scoped Application境界とRCAカプセル化](articles/Day16.md) |
 | **Day 17** | 12/17 | [【Day 17】クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](articles/Day17.md) |
 | **Day 18** | 12/18 | [【Day 18】トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](articles/Day18.md) |
 | **Day 19** | 12/19 | [【Day 19】タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](articles/Day19.md) |

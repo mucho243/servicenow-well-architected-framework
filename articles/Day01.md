@@ -24,7 +24,7 @@ ServiceNowのベストプラクティスは、Product DocumentationやBest Pract
 |    (Multi-Instance, Nodes, RaptorDB) |    (CSDM 5.0, CMDB, IRE)             |
 +--------------------------------------+--------------------------------------+
 | 3. Security, Identity & Trust        | 4. Performance & Scalability         |
-|    (ACL, Data Filters, KMF/CLEE)     |    (Semaphores, Query Opt, Async)    |
+|    (ACL, Data Filters, KMF/FEE)      |    (Semaphores, Query Opt, Async)    |
 +--------------------------------------+--------------------------------------+
 | 5. Upgradeability & DevOps           | 6. Integration & Agentic AI          |
 |    (Extension Points, ATF, SDK/Git)  |    (Remote Tables, Kafka, AI Control)|
@@ -73,7 +73,7 @@ ServiceNowを安定稼働させるには、ServiceNow社が担保するインフ
 |  - Data Model Design (CSDM 5.0, Table Hierarchy, Composite Indexes)         |
 |  - Transaction Design (Semaphore Isolation, Transaction Quotas)             |
 |  - Script Quality (GlideQuery/GlideAggregate, No N+1, Async Processing)     |
-|  - Access Control & Encryption (ACL Order, Security Data Filters, KMF/CLEE) |
+|  - Access Control & Encryption (ACL Order, Security Data Filters, KMF/FEE)  |
 |  - Upgradeability (Extension Points, OOTB Protection, ATF Automation)       |
 +-----------------------------------------------------------------------------+
                                        ^

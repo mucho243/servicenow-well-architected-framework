@@ -175,7 +175,7 @@ Day 04で解説したマルチ組織・機密データ分離の設計原則は�
 - **Domain SeparationとMulti-Instanceの慎重な選定**: 法規制やデータ主権要件には物理分離である `Multi-Instance` を選択し、`Domain Separation` はMSP等のマルチテナント要件に限定して導入します。
 
 :::note info
-次回（Day 05 / 12月5日 朝7:00公開予定）は、機密保護とプラットフォーム機能のトレードオフを扱う「残された検索性をどう守るか：KMF・CLEE暗号化とインデックスのトレードオフ」を解説します。
+次回（Day 05 / 12月5日 朝7:00公開予定）は、機密保護とプラットフォーム機能のトレードオフを扱う「残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ」を解説します。
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::

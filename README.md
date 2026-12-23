@@ -9,7 +9,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | 領域 | 名称 | 主な対象テーマ |
 | :--- | :--- | :--- |
 | **1. 基盤・データオントロジー層** | Platform & Data Ontology | マルチインスタンス基盤、RaptorDB、CSDM 5.0、Table Rotation、IRE |
-| **2. セキュリティ・信頼境界層** | Security & Trust Boundary | ACL評価順序、Security Data Filters vs Domain Separation、KMF/CLEE、OAuth 2.0 PKCE/mTLS |
+| **2. セキュリティ・信頼境界層** | Security & Trust Boundary | ACL評価順序、Security Data Filters vs Domain Separation、KMF/FEE、OAuth 2.0 PKCE/mTLS |
 | **3. アプリ設計・コードガバナンス層** | App Design & Code Governance | ビジネスロジック配置、GlideQuery、Configurable Workspace、Scoped App/RCA |
 | **4. スケーラビリティ・非同期処理層** | Scalability & Async Processing | セマフォ・Transaction Quotas、sysevent/Processing Framework、ライセンス管理、観測可能性 |
 | **5. アップグレード耐性・DevOps層** | Upgradeability & DevOps | Extension Point、Instance Scan/HealthScan、ATF、ServiceNow SDK・Git統合 |
@@ -25,7 +25,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 02** | 12/02 | [【Day 02】レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携](articles/Day02.md) |
 | **Day 03** | 12/03 | [【Day 03】過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界](articles/Day03.md) |
 | **Day 04** | 12/04 | [【Day 04】ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation](articles/Day04.md) |
-| **Day 05** | 12/05 | [【Day 05】残された検索性をどう守るか：KMF・CLEE暗号化とインデックスのトレードオフ](articles/Day05.md) |
+| **Day 05** | 12/05 | [【Day 05】残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ](articles/Day05.md) |
 | **Day 06** | 12/06 | [【Day 06】協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](articles/Day06.md) |
 | **Day 07** | 12/07 | [【Day 07】爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](articles/Day07.md) |
 | **Day 08** | 12/08 | [【Day 08】ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](articles/Day08.md) |

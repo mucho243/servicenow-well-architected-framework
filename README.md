@@ -43,7 +43,7 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 | **Day 20** | 12/20 | [【Day 20】チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](articles/Day20.md) |
 | **Day 21** | 12/21 | [【Day 21】変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合](articles/Day21.md) |
 | **Day 22** | 12/22 | [【Day 22】サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング](articles/Day22.md) |
-| **Day 23** | 12/23 | 【Day 23】サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計 *(公開予定)* |
+| **Day 23** | 12/23 | [【Day 23】サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計](articles/Day23.md) |
 | **Day 24** | 12/24 | 【Day 24】軍配を上げる前に止める安全統制：自律型AIエージェントのKill SwitchとHITL *(公開予定)* |
 | **Day 25** | 12/25 | 【Day 25】ルールを組織に定着させる最終章：Well-Architected全24項目診断とARB・ADR *(公開予定)* |
 

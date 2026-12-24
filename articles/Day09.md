@@ -1,3 +1,7 @@
+> ◀ [Day 08: ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](https://qiita.com/mucho243/items/0d28c1f095f13dc9323a) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 10: つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線](https://qiita.com/mucho243/items/18cc90f0f32ba5d42109) ▶
+
+---
+
 ## はじめに：CMDBデータ整合性設計の結論
 
 構成管理データベース（CMDB）のデータ品質を維持するための結論は、CMDBに対するすべてのデータ書き込みをIRE（Identification and Reconciliation Engine）経由に統一することです。直接のレコード挿入を禁止し、識別ルールと調停ルールの2段階パイプラインを適用する設計が基本原則となります[^ire-overview]。
@@ -165,6 +169,12 @@ Day 09で解説したIRE設計とCMDBデータ整合性の原則は以下の3点
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 08: ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](https://qiita.com/mucho243/items/0d28c1f095f13dc9323a) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 10: つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線](https://qiita.com/mucho243/items/18cc90f0f32ba5d42109) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

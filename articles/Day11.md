@@ -1,3 +1,7 @@
+> ◀ [Day 10: つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線](https://qiita.com/mucho243/items/18cc90f0f32ba5d42109) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 12: ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス](https://qiita.com/mucho243/items/e4a4a2cd16aa6ecfe05f) ▶
+
+---
+
 ## はじめに：データアクセス層最適化の結論
 
 ServiceNowのサーバーサイドスクリプトにおける性能最適化の結論は、件数集計での `GlideRecord.getRowCount()` の使用を廃止し、集計には `GlideAggregate`、新規の検索・更新処理にはスキーマ検証と変更検知を内包した `GlideQuery` を標準採用することです[^glidequery-docs][^scripting-performance]。
@@ -197,6 +201,12 @@ Day 11で解説したクエリ最適化とデータアクセス層の設計原�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 10: つなぐビジネスロジック配置の原則：BR・Script Include・Flowの境界線](https://qiita.com/mucho243/items/18cc90f0f32ba5d42109) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 12: ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス](https://qiita.com/mucho243/items/e4a4a2cd16aa6ecfe05f) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

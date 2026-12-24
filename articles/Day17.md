@@ -1,3 +1,7 @@
+> ◀ [Day 16: テスト容易性とアップグレード耐性を両立：Scoped Application境界とRCAカプセル化](https://qiita.com/mucho243/items/4f1cbfc3e9c5d49682bd) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 18: トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](https://qiita.com/mucho243/items/9e9b9e5a46b4efa5c18b) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるアップグレード耐性（Upgradeability）設計の結論は、標準機能（OOTB）レコードへの直接編集を原則禁止し、Extension Point（`sys_extension_point`）やSNCペアリング継承構造を用いて拡張ロジックを別レコードへ分離することです。
@@ -180,6 +184,12 @@ Day 17で解説したOOTB保護とアップグレード耐性設計の原則は�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 16: テスト容易性とアップグレード耐性を両立：Scoped Application境界とRCAカプセル化](https://qiita.com/mucho243/items/4f1cbfc3e9c5d49682bd) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 18: トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](https://qiita.com/mucho243/items/9e9b9e5a46b4efa5c18b) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

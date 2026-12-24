@@ -1,3 +1,7 @@
+> ◀ [Day 07: 爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](https://qiita.com/mucho243/items/39be3d4ff3204ce09ede) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 09: おかしな重複CIを根絶する：IRE設計と属性優先度原則](https://qiita.com/mucho243/items/20db9fc39bc8c7ac25d7) ▶
+
+---
+
 ## はじめに：データライフサイクル設計の結論
 
 ServiceNowを中長期にわたり安定稼働させるための結論は、テーブルの新規設計と同時にデータの破棄・退避（データライフサイクル）を定義することです。システムログや監査履歴、業務トランザクションの性質に応じて、物理パーティショニングとアーカイブ機構を適切に使い分ける設計が不可欠となります。
@@ -165,6 +169,12 @@ Day 08で解説した大容量テーブル対策とデータライフサイク�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 07: 爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](https://qiita.com/mucho243/items/39be3d4ff3204ce09ede) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 09: おかしな重複CIを根絶する：IRE設計と属性優先度原則](https://qiita.com/mucho243/items/20db9fc39bc8c7ac25d7) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

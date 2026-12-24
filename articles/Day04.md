@@ -1,3 +1,7 @@
+> ◀ [Day 03: 過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界](https://qiita.com/mucho243/items/3006eb48f1ac1cdaabd4) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 05: 残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ](https://qiita.com/mucho243/items/0b1ebe8658e06bbcfda4) ▶
+
+---
+
 ## はじめに：結論とデータ分離戦略の原則
 
 ServiceNowにおけるマルチ組織・機密データの分離設計では、「データの分離（レコードの閲覧制限）」と「プロセス・設定の分離（ワークフローや画面定義の個別化）」を厳密に切り分けることが結論となります。単一企業グループ内の子会社間データ分離や機密レコードの秘匿要件に対しては、可逆的かつ高速な「Security Data Filters (SDF)」を第一選択として採用すべきです。
@@ -179,6 +183,12 @@ Day 04で解説したマルチ組織・機密データ分離の設計原則は�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 03: 過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界](https://qiita.com/mucho243/items/3006eb48f1ac1cdaabd4) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 05: 残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ](https://qiita.com/mucho243/items/0b1ebe8658e06bbcfda4) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

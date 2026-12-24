@@ -1,3 +1,7 @@
+> ◀ [Day 11: クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護](https://qiita.com/mucho243/items/ef94af6f094c7c1a49e2) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 13: あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](https://qiita.com/mucho243/items/d68cb99af0a15f3a26fe) ▶
+
+---
+
 ## はじめに：クライアント層アーキテクチャ設計の結論
 
 Next ExperienceおよびConfigurable Workspace環境におけるフロントエンド設計の結論は、直接のDOM操作（`document.getElementById` 等）と同期クライアント通信を完全に排除し、プラットフォーム標準の `g_form` API、UI Builderのデータリソース（`sys_ux_data_broker`）、および非同期通信へ統一することです[^next-experience-architecture][^client-script-performance]。
@@ -183,6 +187,12 @@ Day 12で解説したWorkspaceアーキテクチャとクライアント性能�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 11: クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護](https://qiita.com/mucho243/items/ef94af6f094c7c1a49e2) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 13: あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](https://qiita.com/mucho243/items/d68cb99af0a15f3a26fe) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

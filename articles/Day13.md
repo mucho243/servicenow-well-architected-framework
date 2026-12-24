@@ -1,3 +1,7 @@
+> ◀ [Day 12: ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス](https://qiita.com/mucho243/items/e4a4a2cd16aa6ecfe05f) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 14: 一定期間で回収するFulfiller棚卸し：ライセンス最適化とトランザクション原価](https://qiita.com/mucho243/items/b91f0a4aa0cd969aa9bc) ▶
+
+---
+
 ## はじめに：イベント駆動アーキテクチャ設計の結論
 
 ServiceNowにおけるイベント駆動アーキテクチャの結論は、大量発生するバッチ系イベントや外部連携イベントをデフォルトキューへ直接流さず、`gs.eventQueue()` の第5引数と専用イベントプロセッサジョブ（`sys_trigger` 側の `Events Process` 複製）を用いて業務重要度別の専用カスタムキューへ分離することです[^event-processing-docs]。
@@ -182,6 +186,12 @@ Day 13で解説したイベント駆動アーキテクチャとキュー制御�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 12: ルックスだけではないWorkspace：Shadow DOMとクライアント性能ガバナンス](https://qiita.com/mucho243/items/e4a4a2cd16aa6ecfe05f) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 14: 一定期間で回収するFulfiller棚卸し：ライセンス最適化とトランザクション原価](https://qiita.com/mucho243/items/b91f0a4aa0cd969aa9bc) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

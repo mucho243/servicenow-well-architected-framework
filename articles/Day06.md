@@ -1,3 +1,7 @@
+> ◀ [Day 05: 残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ](https://qiita.com/mucho243/items/0b1ebe8658e06bbcfda4) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 07: 爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](https://qiita.com/mucho243/items/39be3d4ff3204ce09ede) ▶
+
+---
+
 ## はじめに：結論とゼロトラスト認証設計の原則
 
 ServiceNowにおける認証アーキテクチャ設計の結論は、アクセス主体を「人間ユーザー（Human Identity）」と「非人間ID（Non-Human Identity / Machine Identity）」に明確に分離し、固定パスワードによるBasic認証を廃止してコンテキスト適応型の認証基盤へ統合することです。人間にはMulti-Provider SSOとAdaptive Authenticationを適用し、システム間連携にはOAuth 2.0（PKCE / Client Credentials / JWT）およびMutual TLS（mTLS）を適用する設計が標準となります。
@@ -157,6 +161,12 @@ Day 06で解説したゼロトラスト認証基盤の設計原則は以下の3�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 05: 残された検索性をどう守るか：KMF・FEE暗号化とインデックスのトレードオフ](https://qiita.com/mucho243/items/0b1ebe8658e06bbcfda4) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 07: 爆発的アクセスを捌くセマフォ制御：HTTP 429/504とクォータ設計](https://qiita.com/mucho243/items/39be3d4ff3204ce09ede) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

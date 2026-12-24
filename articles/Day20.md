@@ -1,3 +1,7 @@
+> ◀ [Day 19: タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](https://qiita.com/mucho243/items/ebd6127fc630e2309c56) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 21: 変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合](https://qiita.com/mucho243/items/0197b0ab87a2b59164c8) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるチーム開発とリリース管理の標準化は、Gitリポジトリを単一の信頼できる情報源（Single Source of Truth）とし、ServiceNow Application Repository（App Repo）を配信ハブとする二層デプロイメントモデルの確立が結論となります。
@@ -170,6 +174,12 @@ Day 20で解説したDevOps実践とインスタンス同期戦略の設計原�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 19: タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](https://qiita.com/mucho243/items/ebd6127fc630e2309c56) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 21: 変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合](https://qiita.com/mucho243/items/0197b0ab87a2b59164c8) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

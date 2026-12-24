@@ -1,3 +1,7 @@
+> ◀ [Day 18: トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](https://qiita.com/mucho243/items/9e9b9e5a46b4efa5c18b) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 20: チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](https://qiita.com/mucho243/items/f6f88422bcc444649457) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるリグレッションテスト（回帰テスト）設計の結論は、手動による画面操作確認を排し、プラットフォーム標準のAutomated Test Framework（ATF）を用いて「テストデータの自己完結生成」と「サーバーサイド中心のテストピラミッド」を構築することです。
@@ -159,6 +163,12 @@ Day 19で解説したATFによるリグレッションテスト自動化の原�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 18: トリガー連動のCIゲートウェイ：Instance Scanで技術的負債を常時検知する](https://qiita.com/mucho243/items/9e9b9e5a46b4efa5c18b) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 20: チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](https://qiita.com/mucho243/items/f6f88422bcc444649457) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

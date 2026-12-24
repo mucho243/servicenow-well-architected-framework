@@ -1,3 +1,7 @@
+> ◀ [Day 20: チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](https://qiita.com/mucho243/items/f6f88422bcc444649457) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 22: サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング](https://qiita.com/mucho243/items/ed3009d398c1f6451250) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowと外部システム（ERP、CRM、人事基盤、クラウド監視基盤等）を統合する際の最優先原則は、不要なデータ複製を排除する「Zero Copy（データ非保持）アーキテクチャ」と、通信特性に応じた非同期イベント駆動連携の使い分けです。
@@ -142,6 +146,12 @@ Day 21で解説した外部連携アーキテクチャの設計原則は以下�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 20: チーム開発を標準化するDevOps実践：ServiceNow SDK・Git統合・同期戦略](https://qiita.com/mucho243/items/f6f88422bcc444649457) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 22: サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング](https://qiita.com/mucho243/items/ed3009d398c1f6451250) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

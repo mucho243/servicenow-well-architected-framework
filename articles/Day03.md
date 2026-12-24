@@ -1,3 +1,7 @@
+> ◀ [Day 02: レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携](https://qiita.com/mucho243/items/8b7b2b848d61fee5d10d) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 04: ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation](https://qiita.com/mucho243/items/2e907e3bc921fc3aeff1) ▶
+
+---
+
 ## はじめに：結論とレコード認可設計の原則
 
 ServiceNowのアクセス制御（ACL: Access Control List）設計における結論は、スクリプトによる評価を最小限に抑え、ロール（`Requires role`）と宣言的な条件式（`Condition`）を優先して構成することです。さらに、大量データの行レベル除外には `Before Query Business Rule` や `Deny-Unless ACL` を適切に組み合わせる設計が、セキュリティの堅牢性と応答性能を両立させます。
@@ -217,6 +221,12 @@ Day 03で解説したレコード認可（ACL）設計の原則は以下の3点�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 02: レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携](https://qiita.com/mucho243/items/8b7b2b848d61fee5d10d) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 04: ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation](https://qiita.com/mucho243/items/2e907e3bc921fc3aeff1) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

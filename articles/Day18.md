@@ -1,3 +1,7 @@
+> ◀ [Day 17: クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](https://qiita.com/mucho243/items/3d54e5588da9378bd00f) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 19: タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](https://qiita.com/mucho243/items/ebd6127fc630e2309c56) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるコード品質管理の結論は、年1〜2回の定期診断（HealthScan）による事後把握ではなく、プラットフォーム標準の静的解析エンジン「Instance Scan」をCI/CDパイプラインに統合し、規約違反のコードをデプロイ段階で機械的に遮断する仕組みの構築です。
@@ -167,6 +171,12 @@ Day 18で解説したInstance Scanによる継続的静的解析の原則は以�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 17: クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](https://qiita.com/mucho243/items/3d54e5588da9378bd00f) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 19: タスクを自動検証するATF設計：リグレッションテスト自動化によるリリース高速化](https://qiita.com/mucho243/items/ebd6127fc630e2309c56) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

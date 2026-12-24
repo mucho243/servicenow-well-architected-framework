@@ -1,3 +1,7 @@
+> ◀ [Day 23: サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計](https://qiita.com/mucho243/items/62e9142c0877172b7197) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 25: ルールを組織に定着させる最終章：Well-Architected全24項目診断とARB・ADR](https://qiita.com/mucho243/items/65913592cee5a7d6c506) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 複数のワークフローや外部APIを自律的に選択・連続実行する自律型AIエージェント（Agentic Workflows）の本番導入では、最小権限の原則（PoLP）に基づく実行スコープの隔離と、Kill SwitchおよびHuman-in-the-Loop（HITL）承認ゲートによる多層統制の実装が結論となります。
@@ -171,6 +175,12 @@ Day 24で解説した自律型AIエージェントの安全統制原則は以下
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 23: サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計](https://qiita.com/mucho243/items/62e9142c0877172b7197) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 25: ルールを組織に定着させる最終章：Well-Architected全24項目診断とARB・ADR](https://qiita.com/mucho243/items/65913592cee5a7d6c506) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

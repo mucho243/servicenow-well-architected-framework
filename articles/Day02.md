@@ -1,3 +1,7 @@
+> ◀ [Day 01: これが真のマルチインスタンス：RaptorDB時代におけるWell-Architected宣言](https://qiita.com/mucho243/items/2a75dc9cdd7d9a9acd11) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 03: 過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界](https://qiita.com/mucho243/items/3006eb48f1ac1cdaabd4) ▶
+
+---
+
 ## はじめに：結論とデータモデル設計の原則
 
 ServiceNowのデータモデル設計における結論は、独自テーブルの新規作成を避け、公式標準規約である「CSDM 5.0（Common Service Data Model 5.0）」の7大ドメイン構造に準拠することです。企画・開発・運用・サービス提供の各データを標準テーブル群へ適切に配置する設計が、プラットフォーム全体の拡張性とAI活用の精度を決定づけます。
@@ -200,6 +204,12 @@ Day 02で解説したCSDM 5.0データモデリングの設計原則は以下の
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 01: これが真のマルチインスタンス：RaptorDB時代におけるWell-Architected宣言](https://qiita.com/mucho243/items/2a75dc9cdd7d9a9acd11) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 03: 過不足なきレコード認可設計：6段階ACL評価順序とBefore Queryの境界](https://qiita.com/mucho243/items/3006eb48f1ac1cdaabd4) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

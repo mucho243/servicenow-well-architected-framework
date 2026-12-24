@@ -1,3 +1,7 @@
+> ◀ [Day 22: サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング](https://qiita.com/mucho243/items/ed3009d398c1f6451250) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 24: 軍配を上げる前に止める安全統制：自律型AIエージェントのKill SwitchとHITL](https://qiita.com/mucho243/items/c4d541d2f9583f386262) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるエンタープライズ生成AI（Now AssistおよびGenerative AI Controller）の設計では、多層防御機構「Trust Guardrail」による入出力データの統制と、Generative AI Controllerを介したモデル非依存（Model-agnostic）アーキテクチャの確立が結論となります。
@@ -171,6 +175,12 @@ Day 23で解説したサービス組込型生成AIの設計原則は以下の3�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 22: サイト間連携の要衝MID Server：AMBプッシュ同期・クラスタ設計とルーティング](https://qiita.com/mucho243/items/ed3009d398c1f6451250) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 24: 軍配を上げる前に止める安全統制：自律型AIエージェントのKill SwitchとHITL](https://qiita.com/mucho243/items/c4d541d2f9583f386262) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

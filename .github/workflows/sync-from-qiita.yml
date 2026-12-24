@@ -2,8 +2,8 @@ name: Sync Articles from Qiita
 
 on:
   schedule:
-    # 毎日 06:00 JST (前日 21:00 UTC) に自動実行（毎朝7:00の自動公開前にQiita側の最新修正を取り込む）
-    - cron: "0 21 * * *"
+    # 毎週日曜 06:00 JST (土曜 21:00 UTC) に自動実行（完走後の週次同期）
+    - cron: "0 21 * * 6"
   workflow_dispatch:
     inputs:
       target_day:

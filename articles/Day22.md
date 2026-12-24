@@ -1,3 +1,7 @@
+> ◀ [Day 21: 変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合](https://qiita.com/mucho243/items/0197b0ab87a2b59164c8) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 23: サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計](https://qiita.com/mucho243/items/62e9142c0877172b7197) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 オンプレミス環境やプライベートクラウド（AWS VPC / Azure VNet）とServiceNowを接続するMID（Management, Instrumentation, and Discovery）Serverの設計では、ワークロード特性に応じた物理・論理プールの分離と、ステートフル処理におけるクラスタ適用の除外が結論となります。
@@ -211,6 +215,12 @@ Day 22で解説したMID Serverアーキテクチャの設計原則は以下の3
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 21: 変革を支えるデータ非保持（Zero Copy）連携：Remote TablesとKafka統合](https://qiita.com/mucho243/items/0197b0ab87a2b59164c8) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 23: サービス組込型生成AIのTrust Guardrail：Now Assistとモデル非依存設計](https://qiita.com/mucho243/items/62e9142c0877172b7197) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

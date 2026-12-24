@@ -1,3 +1,7 @@
+> [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 02: レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携](https://qiita.com/mucho243/items/8b7b2b848d61fee5d10d) ▶
+
+---
+
 ## はじめに：結論と本連載の目的
 
 ServiceNowのアーキテクチャ設計における最優先事項は、単なる機能要件の充足ではありません。中長期的にスケールし、年2回のプラットフォームアップグレードを最小限の工数で適用できる構造の確立が結論となります。
@@ -180,6 +184,12 @@ Day 01で解説したマルチインスタンス基盤の設計原則は以下�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 02: レコード設計が全モジュールを制す：CSDM 5.0による7大ドメイン連携](https://qiita.com/mucho243/items/8b7b2b848d61fee5d10d) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

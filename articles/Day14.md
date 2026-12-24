@@ -1,3 +1,7 @@
+> ◀ [Day 13: あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](https://qiita.com/mucho243/items/d68cb99af0a15f3a26fe) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 15: 機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](https://qiita.com/mucho243/items/0210111cd846004e0106) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおけるライセンス管理の結論は、調達部門任せの事後集計ではなく、ロール設計・テーブル継承・外部連携方式を一体化したアーキテクチャ設計による原価統制です。
@@ -160,6 +164,12 @@ Day 14で解説したライセンスおよびトランザクション原価最�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 13: あふれるsyseventを制御する：キュー閉塞防止とProcessing Framework設計](https://qiita.com/mucho243/items/d68cb99af0a15f3a26fe) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 15: 機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](https://qiita.com/mucho243/items/0210111cd846004e0106) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

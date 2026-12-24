@@ -1,3 +1,7 @@
+> ◀ [Day 09: おかしな重複CIを根絶する：IRE設計と属性優先度原則](https://qiita.com/mucho243/items/20db9fc39bc8c7ac25d7) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 11: クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護](https://qiita.com/mucho243/items/ef94af6f094c7c1a49e2) ▶
+
+---
+
 ## はじめに：ビジネスロジック配置設計の結論
 
 ServiceNowにおけるビジネスロジック配置の結論は、データベーストランザクション境界と画面応答への影響度を基準として、実装コンポーネントを明確に使い分けることです。具体的には、コミット前の値補正と検証は `Before Business Rule`、複数ステップの非同期業務プロセスは `Flow Designer`、再利用可能な処理ロジックの実体は `Script Include` へ配置します[^scripting-best-practices]。
@@ -145,6 +149,12 @@ Day 10で解説したビジネスロジック配置の設計原則は以下の3�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 09: おかしな重複CIを根絶する：IRE設計と属性優先度原則](https://qiita.com/mucho243/items/20db9fc39bc8c7ac25d7) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 11: クエリ最適化の実装基準：getRowCount()全廃とGlideQueryによるDB保護](https://qiita.com/mucho243/items/ef94af6f094c7c1a49e2) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

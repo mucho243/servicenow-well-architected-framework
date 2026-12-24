@@ -1,3 +1,7 @@
+> ◀ [Day 06: 協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](https://qiita.com/mucho243/items/797eb27aa041de891041) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 08: ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](https://qiita.com/mucho243/items/0d28c1f095f13dc9323a) ▶
+
+---
+
 ## はじめに：結論とトランザクション制御設計の原則
 
 ServiceNowにおける高負荷対策と可用性設計の結論は、ワークロード種別（UI操作、外部API連携、バックグラウンド処理）ごとにセマフォプールを確実に分離し、Transaction Quota Rules（`sysrule_quota`）によって長時間トランザクションを自動遮断する防御構造を確立することです。さらに、大規模なバッチ連携や高頻度APIが存在する環境では、UIノードとWorker/Integrationノードの物理分離を含めたサイジング設計が不可欠となります。
@@ -174,6 +178,12 @@ Day 07で解説したセマフォ制御とクォータ設計の原則は以下�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 06: 協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](https://qiita.com/mucho243/items/797eb27aa041de891041) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 08: ン十年肥大化させないテーブル戦略：Table Rotationとsys_audit最適化](https://qiita.com/mucho243/items/0d28c1f095f13dc9323a) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

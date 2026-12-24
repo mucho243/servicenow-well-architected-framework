@@ -1,3 +1,7 @@
+> ◀ [Day 04: ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation](https://qiita.com/mucho243/items/2e907e3bc921fc3aeff1) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 06: 協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](https://qiita.com/mucho243/items/797eb27aa041de891041) ▶
+
+---
+
 ## はじめに：結論と暗号化設計の原則
 
 ServiceNowにおけるデータ暗号化設計の結論は、物理ストレージ保護を目的とする「Cloud Encryption（保存時暗号化）」を基本とし、カラム単位の暗号化「Field Encryption Enterprise (FEE、旧 Column-Level Encryption Enterprise: CLEE）[^fe-docs]」は検索・集計・AI要約の対象とならない受動的終端データ（マイナンバー、口座番号、APIシークレット等）に限定して適用することです。業務で検索や条件分岐に利用する機密項目は、暗号化ではなく認可層（ACLおよびSecurity Data Filters）で保護する設計が原則となります。
@@ -156,6 +160,12 @@ Day 05で解説したKMF・FE/FEE（旧CLEE）暗号化設計の原則は以下�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 04: ライバル関係の組織データを分離する：Security Data Filters vs Domain Separation](https://qiita.com/mucho243/items/2e907e3bc921fc3aeff1) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 06: 協調するゼロトラスト認証基盤：OAuth 2.0 PKCE・mTLSとマシンID管理](https://qiita.com/mucho243/items/797eb27aa041de891041) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

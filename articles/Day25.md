@@ -1,3 +1,7 @@
+> ◀ [Day 24: 軍配を上げる前に止める安全統制：自律型AIエージェントのKill SwitchとHITL](https://qiita.com/mucho243/items/c4d541d2f9583f386262) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected)
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowのアーキテクチャ原則を長期的に維持するための結論は、6大領域の自己診断基準を定期監査に組み込み、リリース拒否権（Veto Power）を持つアーキテクチャ審査委員会（ARB）とアーキテクチャ決定記録（ADR）を組織の標準プロセスとして定着させることです。
@@ -193,6 +197,12 @@ Day 25で解説したアーキテクチャガバナンスの設計原則は以�
 :::
 
 ServiceNowはファミリーリリースごとにRaptorDBやServiceNow SDK、Agentic AIなど新たな技術基盤が追加されますが、マルチインスタンスの物理構造を理解し、標準機能を保護しながら疎結合に設計するというアーキテクチャの本質は変わりません。全25回の記事と検証手順が、エンタープライズ基盤の設計・運用に携わるエンジニアやアーキテクトの皆様の実務において、具体的なリファレンスとして役立てば幸いです。
+
+---
+
+> ◀ [Day 24: 軍配を上げる前に止める安全統制：自律型AIエージェントのKill SwitchとHITL](https://qiita.com/mucho243/items/c4d541d2f9583f386262) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected)
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

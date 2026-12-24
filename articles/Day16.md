@@ -1,3 +1,7 @@
+> ◀ [Day 15: 機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](https://qiita.com/mucho243/items/0210111cd846004e0106) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 17: クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](https://qiita.com/mucho243/items/3d54e5588da9378bd00f) ▶
+
+---
+
 ## はじめに：結論と本稿の目的
 
 ServiceNowにおける新規機能開発および業務モジュール構築の結論は、Globalスコープでの直接実装を排し、Scoped Application（スコープアプリケーション）による名前空間の分離とAPIカプセル化を標準採用することです。
@@ -172,6 +176,12 @@ Day 16で解説したScoped Application境界とRCAカプセル化の原則は�
 
 全25回の連載シラバスや公開状況は [Qiita Advent Calendar 2026 カレンダーページ](https://qiita.com/advent-calendar/2026/servicenow-well-architected) および [公式GitHubリポジトリ](https://github.com/mucho243/servicenow-well-architected-framework) をご覧ください。
 :::
+
+---
+
+> ◀ [Day 15: 機微な不調を見逃さない観測可能性：Log Verbosity・Slow Query・ECC Queue](https://qiita.com/mucho243/items/0210111cd846004e0106) ｜ [目次（Calendar）](https://qiita.com/advent-calendar/2026/servicenow-well-architected) ｜ [Day 17: クリーンなOOTBを保護する原則：Extension PointとSkipped Changes最小化設計](https://qiita.com/mucho243/items/3d54e5588da9378bd00f) ▶
+
+---
 
 ## フィードバック・改善提案（GitHub Pull Request / Issue）
 

@@ -1,6 +1,9 @@
 # ServiceNow Well-Architected Framework 25選
 
-ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」のリポジトリです。
+ServiceNowプラットフォームの設計原則・非機能要件・ガバナンス基準を体系化した「ServiceNow Well-Architected Framework 25選」（Qiita Advent Calendar 2026 全25日完走版）のリポジトリです。
+
+- **Qiita Advent Calendar 2026（全25記事一覧）**: https://qiita.com/advent-calendar/2026/servicenow-well-architected
+- **ServiceNow Community（Japan SNUG まとめ記事）**: https://www.servicenow.com/community/japan-%E6%97%A5%E6%9C%AC-snug/servicenow-well-architected-framework%E3%82%9225%E8%A8%98%E4%BA%8B%E3%81%AB%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A6%E3%81%BF%E3%81%BE%E3%81%97%E3%81%9F/ba-p/3630228
 
 ---
 
@@ -56,3 +59,9 @@ ServiceNowプラットフォームの設計原則・非機能要件・ガバナ�
 - **Pull Request**: `articles/DayXX.md` を編集してPull Requestを作成してください。
 - **Issue**: 改善提案や技術的な指摘は [Issueテンプレート](issues/new/choose) から起票してください。
 - **ガイドライン**: 詳細は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
+---
+
+## Special Thanks（有識者レビュー）
+
+本連載の公開にあたり、ServiceNow Japan Community の Certified Technical Architect (CTA) 認定資格保有者の皆様より実践的な有識者レビューおよびフィードバックをいただきました。心より御礼申し上げます。
